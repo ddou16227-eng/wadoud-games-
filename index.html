@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WADOUD GAMES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{background:#191919;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e32636}
+.logo{font-size:25px;color:#ff303f;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:65px 12px;background:linear-gradient(120deg,#430b12,#111)}
+.hero h1{font-size:38px}
+.hero span{color:#ff303f}
+input{padding:14px;width:min(90%,450px);background:#222;color:white;border:1px solid #e32636;border-radius:8px;margin-top:15px}
+.filters{text-align:center;padding:25px 10px}
+button{padding:11px 20px;background:#292929;color:white;border:1px solid #e32636;border-radius:7px;cursor:pointer;margin:5px}
+button.active,button:hover{background:#e32636}
+h2{padding:0 6%}
+.games{padding:20px 6%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.game{background:#1d1d1d;border:1px solid #333;border-radius:12px;overflow:hidden}
+.game img{width:100%;height:145px;object-fit:cover;background:#222}
+.info{padding:14px}
+.info p{color:#bbb;font-size:14px}
+.price{color:#ff424f!important;font-weight:bold}
+.btn{display:block;background:#e32636;color:white;text-align:center;text-decoration:none;padding:12px;border-radius:7px;margin-top:12px}
+.btn:hover{background:#b91524}
+footer{text-align:center;padding:25px;background:#191919;color:#aaa;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">WADOUD GAMES 🎮</div>
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#games">الألعاب</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>مرحبا بك في <span>WADOUD GAMES</span></h1>
+<p>أفضل ألعاب الكمبيوتر في مكان واحد</p>
+<input id="search" placeholder="ابحث عن لعبة..." oninput="showGames()">
+</section>
+
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)">كل الألعاب</button>
+<button onclick="setFilter('free',this)">مجانية</button>
+<button onclick="setFilter('paid',this)">مدفوعة</button>
+</div>
+
+<h2 id="games">🔥 مكتبة الألعاب (30 لعبة)</h2>
+<section class="games" id="gameList"></section>
+
+<footer>
+<h3>WADOUD GAMES</h3>
+<p>موقع ألعاب الكمبيوتر PC</p>
+<p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+const games = [
+["Counter-Strike 2",730,"free"],
+["Dota 2",570,"free"],
+["Warframe",230410,"free"],
+["Team Fortress 2",440,"free"],
+["Apex Legends",1172470,"free"],
+["PUBG Battlegrounds",578080,"free"],
+["War Thunder",236390,"free"],
+["Brawlhalla",291550,"free"],
+["Path of Exile",238960,"free"],
+["The Sims 4",1222670,"free"],
+["Palia",2707930,"free"],
+["Once Human",2139460,"free"],
+["Destiny 2",1085660,"free"],
+["World of Tanks",1407200,"free"],
+["World of Warships",552990,"free"],
+
+["Euro Truck Simulator 2",227300,"paid"],
+["Stardew Valley",413150,"paid"],
+["Terraria",105600,"paid"],
+["Forza Horizon 5",1551360,"paid"],
+["Portal 2",620,"paid"],
+["Human Fall Flat",477160,"paid"],
+["Among Us",945360,"paid"],
+["Raft",648800,"paid"],
+["Subnautica",264710,"paid"],
+["Hollow Knight",367520,"paid"],
+["Cuphead",268910,"paid"],
+["Celeste",504230,"paid"],
+["Assetto Corsa",244210,"paid"],
+["Phasmophobia",739630,"paid"],
+["Red Dead Redemption 2",1174180,"paid"]
+];
+
+let currentFilter="all";
+
+function setFilter(filter,button){
+ currentFilter=filter;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ showGames();
+}
+
+function showGames(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=document.getElementById("gameList");
+ list.innerHTML="";
+
+ games.filter(game=>{
+  const matchesName=game[0].toLowerCase().includes(query);
+  const matchesFilter=currentFilter==="all" || game[2]===currentFilter;
+  return matchesName && matchesFilter;
+ }).forEach(game=>{
+  const [name,id,type]=game;
+  const price=type==="free"?"مجانية":"مدفوعة - السعر في Steam";
+  const image=`https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
+  const url=`https://store.steampowered.com/app/${id}/`;
+
+  list.innerHTML+=`
+   <article class="game">
+    <img src="${image}" alt="${name}" loading="lazy">
+    <div class="info">
+     <h3>${name}</h3>
+     <p class="price">${price}</p>
+     <p>الحجم ومتطلبات التشغيل: في صفحة المتجر</p>
+     <a class="btn" href="${url}" target="_blank" rel="noopener">عرض اللعبة الرسمية</a>
+    </div>
+   </article>`;
+ });
+}
+showGames();
+</script>
+
+</body>
+</html>
